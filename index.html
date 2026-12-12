@@ -15,7 +15,7 @@
   <!-- Loader -->
   <div class="loader" id="loader">
     <div class="loader__inner">
-      <span class="loader__brand">Dental<em>Studio</em></span>
+      <span class="loader__brand" data-brand>Dental<em>Studio</em></span>
       <span class="loader__count"><span id="loader-num">0</span>%</span>
     </div>
     <div class="loader__bar"><span id="loader-bar"></span></div>
@@ -32,7 +32,7 @@
   <!-- Nav -->
   <header class="nav">
     <a href="#top" class="nav__logo" data-magnetic>
-      <span class="nav__logo-mark"></span>Dental<em>Studio</em>
+      <span class="nav__logo-mark"></span><span data-brand>Dental<em>Studio</em></span>
     </a>
     <nav class="nav__links">
       <a href="#about" data-hover>Studio</a>
@@ -50,7 +50,7 @@
     <!-- HERO -->
     <section class="hero" id="hero">
       <div class="hero__meta">
-        <span class="tag"><i></i>Now accepting new patients</span>
+        <span class="tag"><i></i><span>Now accepting new patients</span></span>
         <span class="hero__coords">EST. 2026 — CREATIVE DENTISTRY</span>
       </div>
       <h1 class="hero__title">
@@ -103,6 +103,14 @@
           <span class="stat__num" data-count="3">0</span><span class="stat__plus">D</span>
           <span class="stat__label">Digital smile preview</span>
         </div>
+      </div>
+    </section>
+
+    <!-- SHOWREEL (Cloudinary video, shown when set in Sanity) -->
+    <section class="showreel" hidden>
+      <h2 class="showreel__title section-title">Step inside the studio</h2>
+      <div class="showreel__frame" data-cursor="Watch">
+        <div class="showreel__media"></div>
       </div>
     </section>
 
@@ -215,9 +223,16 @@
       <div class="bigtext__row bigtext__row--outline" data-dir="-1">Beautiful ✦ Healthy ✦ Beautiful ✦ Healthy ✦</div>
     </section>
 
+    <!-- GALLERY (Cloudinary images & videos, shown when set in Sanity) -->
+    <section class="gallery" id="gallery" hidden>
+      <span class="eyebrow">(04) — Inside the studio</span>
+      <h2 class="section-title">Moments &amp;<br /><span class="serif">makeovers.</span></h2>
+      <div class="gallery__grid"></div>
+    </section>
+
     <!-- TESTIMONIALS -->
     <section class="stories" id="stories">
-      <span class="eyebrow">(04) — Stories</span>
+      <span class="eyebrow">(05) — Stories</span>
       <h2 class="section-title">Words from<br /><span class="serif">our chairs.</span></h2>
       <div class="stories__grid">
         <figure class="quote" data-tilt>
@@ -238,7 +253,7 @@
     <!-- BOOKING -->
     <section class="book" id="book">
       <div class="book__blob"></div>
-      <span class="eyebrow">(05) — Book a visit</span>
+      <span class="eyebrow">(06) — Book a visit</span>
       <h2 class="book__title">
         <span class="line"><span class="word">Ready</span></span>
         <span class="line"><span class="word">to <span class="serif">smile?</span></span></span>
@@ -273,25 +288,25 @@
 
   <!-- FOOTER -->
   <footer class="footer">
-    <div class="footer__top">
+    <div class="footer__top" data-contact>
       <div>
         <span class="eyebrow">Visit</span>
-        <p>Your Street 00<br />Your City</p>
+        <p data-address>Your Street 00<br />Your City</p>
       </div>
       <div>
         <span class="eyebrow">Hours</span>
-        <p>Mon–Fri 9:00–19:00<br />Sat 10:00–15:00</p>
+        <p data-hours>Mon–Fri 9:00–19:00<br />Sat 10:00–15:00</p>
       </div>
       <div>
         <span class="eyebrow">Contact</span>
-        <p><a href="tel:+000000000" data-hover>+00 000 000 000</a><br /><a href="mailto:hello@example.com" data-hover>hello@example.com</a></p>
+        <p data-reach><a href="tel:+000000000" data-hover>+00 000 000 000</a><br /><a href="mailto:hello@example.com" data-hover>hello@example.com</a></p>
       </div>
       <div>
         <span class="eyebrow">Follow</span>
-        <p><a href="#" data-hover>Instagram</a><br /><a href="#" data-hover>TikTok</a></p>
+        <p data-socials><a href="#" data-hover>Instagram</a><br /><a href="#" data-hover>TikTok</a></p>
       </div>
     </div>
-    <div class="footer__giant">Dental<span class="serif">Studio</span></div>
+    <div class="footer__giant" data-brand="span" data-brand-class="serif">Dental<span class="serif">Studio</span></div>
     <div class="footer__bottom">
       <span>© 2026 Dental Studio</span>
       <a href="#top" data-hover>Back to top ↑</a>

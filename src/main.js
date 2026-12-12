@@ -3,12 +3,17 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { ToothScene } from "./scene.js";
+import { loadContent } from "./cms.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const isTouch = window.matchMedia("(hover: none)").matches;
 document.body.classList.add("is-loading");
+
+// Pull published content (text + Cloudinary media) from Sanity before building animations.
+// Falls back to the built-in content if Sanity is not configured or unreachable.
+await loadContent();
 
 /* ---------------- Smooth scroll ---------------- */
 const lenis = new Lenis({ duration: 1.2, smoothWheel: !reduceMotion });
@@ -108,11 +113,12 @@ function choreograph() {
   const steps = gsap.utils.toArray(".step");
   const stepPoses = [["process", "scanned"], ["scanned", "designed"], ["designed", "crafted"], ["crafted", "glowing"]];
   steps.forEach((step, i) => {
+    if (!stepPoses[i]) return;
     const [a, b] = stepPoses[i];
     segment(a, b, { trigger: step, start: "top 70%", end: "center 50%" });
   });
 
-  segment("glowing", "stories", { trigger: ".stories", start: "top bottom", end: "top top" });
+  segment("glowing", "stories", { trigger: ".bigtext", start: "top bottom", end: "bottom top" });
   segment("stories", "book", { trigger: ".book", start: "top bottom", end: "top 10%" });
   segment("book", "footer", { trigger: ".footer", start: "top bottom", end: "top 30%" });
 }
@@ -166,6 +172,46 @@ gsap.utils.toArray(".card").forEach((card, i) => {
     rotate: i % 2 ? 6 : -6, y: 80, opacity: 0.2, ease: "none",
     scrollTrigger: { trigger: card, containerAnimation: hTween, start: "left 100%", end: "left 60%", scrub: true },
   });
+});
+
+/* ---------------- Showreel (Cloudinary video) ---------------- */
+if (!document.querySelector(".showreel").hidden) {
+  gsap.timeline({
+    scrollTrigger: { trigger: ".showreel__frame", start: "top 85%", end: "center center", scrub: true },
+  })
+    .to(".showreel__frame", { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none" })
+    .to(".showreel__media > *", { scale: 1, ease: "none" }, 0);
+}
+
+/* ---------------- Gallery (Cloudinary images & videos) ---------------- */
+gsap.utils.toArray(".gallery__item").forEach((item, i) => {
+  const frame = item.querySelector(".gallery__frame");
+  const media = frame.firstElementChild;
+  gsap.to(frame, {
+    clipPath: "inset(0% 0 0 0 round 28px)", duration: 1.4, ease: "expo.inOut", delay: (i % 3) * 0.1,
+    scrollTrigger: { trigger: item, start: "top 85%" },
+  });
+  if (media) {
+    gsap.fromTo(media, { yPercent: -10 }, {
+      yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: item, start: "top bottom", end: "bottom top", scrub: true },
+    });
+  }
+});
+
+// Play Cloudinary videos only while visible (saves bandwidth & battery)
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting && !reduceMotion) target.play().catch(() => {});
+    else target.pause();
+  });
+}, { threshold: 0.15 });
+document.querySelectorAll(".showreel video, .gallery video").forEach((v) => videoObserver.observe(v));
+// Card videos play on hover
+document.querySelectorAll(".card__media video").forEach((v) => {
+  const card = v.closest(".card");
+  card.addEventListener("pointerenter", () => v.play().catch(() => {}));
+  card.addEventListener("pointerleave", () => v.pause());
 });
 
 /* ---------------- Process steps ---------------- */
